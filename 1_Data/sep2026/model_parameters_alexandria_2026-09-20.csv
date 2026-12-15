@@ -1,0 +1,41 @@
+﻿symbol,name,value,unit,applies_to,source_type,source,note
+S_bar,MV-side (66/11 kV) transformer capacity of a 220/66/11 kV station,50.0,MVA,transmission,assumed_reference_design,"JICA ex-post evaluation, Abu Zaabal 500/220/66/11 kV substation (Egypt): 66/11 kV transformers 2 x 25 MVA; https://www.jica.go.jp/english/our_work/evaluation/oda_loan/post/2000/pdf/02s-31.pdf","EV chargers connect at 11 kV, so H_s uses the 11 kV-side capacity, not the 220/66 kV rating (3 x 125 MVA)"
+S_bar,MV-side (66/11 kV) transformer capacity of a 66/11 kV primary substation,80.0,MVA,primary distribution,assumed_reference_design,"EETC standard 66/11 kV unit 40 MVA: Elsewedy Electric supplied 56 x 40 MVA 66/11 kV transformers to EETC; Gamasa station 2 x 40 MVA (Transformer Magazine, EETC contracts)",2 x 40 MVA; substations with unknown voltage use this value and carry low_confidence = True
+pf,Power factor of charging load,0.95,-,all,assumed_planning_value,Planning value for power-electronic chargers,
+beta,Allowed loading of installed transformer capacity,0.8,-,all,assumed_planning_value,Planning limit,N-1 firm capacity (beta = 0.5 for two units) is a Phase 2 sensitivity
+u_s,Existing loading ratio L0_s / S_bar - high headroom,0.5,-,high_headroom,scenario,WP4a scenario,H_s = S_bar * pf * (beta - u_s)
+u_s,Existing loading ratio - medium headroom,0.65,-,medium_headroom,scenario,WP4a scenario,
+u_s,Existing loading ratio - low headroom,0.75,-,low_headroom,scenario,WP4a scenario,
+u_s,Existing loading ratio - stressed,0.78,-,stressed,scenario,WP4a scenario,beta - u_s = 0.02: only a few DC points fit per station
+u_s_min,Lower bound of the random loading scenario,0.5,-,random,scenario,WP4a scenario,u_s drawn per substation from U(u_s_min; u_s_max)
+u_s_max,Upper bound of the random loading scenario,0.78,-,random,scenario,WP4a scenario,
+seed,Random seed for the random loading scenario,571.0,-,random,scenario,WP4a scenario,course number
+P,Power per DC charge point,60.0,kW,DC,assumed_typical_unit,A2 report: DC chargers draw 50-180 kW per point; 60 kW is the common public DC unit,L5 prints the Layer 2 median as a check
+P,Power per AC charge point,22.0,kW,AC,assumed_typical_unit,Three-phase Type 2 AC point,
+kappa,Simultaneity factor of charging load,0.7,-,all,assumed_planning_value,Coincidence of peak charging at one substation,
+n_min,Minimum charge points at an opened site,2.0,points,all,assumed_planning_value,,
+n_max,Maximum charge points at an opened site,10.0,points,all,assumed_planning_value,,
+C,Cost per DC charge point (hardware + installation),55365.0,USD,DC,literature,"ICCT (2019) Estimating EV charging infrastructure costs, Table 2 (50 kW hardware 28,401) + Table 4 (installation, 3-5 per site, 26,964)",2019 USD; hardware assumed to fall 3 %/yr in ICCT
+C,Cost per AC charge point (hardware + installation),5872.0,USD,AC,literature,"ICCT (2019), Table 2 (public Level 2 hardware 3,127) + Table 3 (installation, 3-5 per site, 2,745)",6.6 kW basis; a 22 kW unit costs more - update when a local quote is found
+F_base,Fixed site cost (civil works; permits; signage),20000.0,USD,all,placeholder,To be replaced by a local quote,F_j = F_base + connection cost
+conn_fixed,Fixed grid-connection cost per site,10000.0,USD,all,placeholder,To be replaced by an AEDC tariff / quote,
+conn_per_km,Grid-connection cost per km of 11 kV cable,60000.0,USD/km,all,placeholder,To be replaced by an AEDC tariff / quote,
+detour,Road-to-straight distance factor for the connection route,1.3,-,all,assumed_detour_factor,Roadmap WP4a: road distance or straight distance x 1.3,road-graph distance is a Phase 2 refinement
+rho,Penalty per unit of unmet demand (one charge point),55365.0,USD,all,assumed_rule,Set equal to the DC charge-point cost: unserved demand costs as much as building for it,rho_i = rho * (1 + c_i)
+p,Number of new sites,10.0,sites,all,placeholder,A2 report example (10 of 307); the value comes from the market study,sensitivity 5 / 10 / 15 / 20
+planning_year,Planning year of the EV scenarios,2030.0,year,all,assumed_planning_value,,
+ev_stock_2025,EVs registered in Egypt by 2025,12695.0,vehicles,all,literature,El-Tohamy et al. (2025) - A2 reference eltohamy2025,
+ev_stock_2030,EV stock in Egypt in the planning year - low,40000.0,vehicles,low,scenario,About 26 %/yr growth from 12695,
+ev_stock_2030,EV stock in Egypt in the planning year - medium,100000.0,vehicles,medium,scenario,About 51 %/yr growth from 12695,
+ev_stock_2030,EV stock in Egypt in the planning year - high,500000.0,vehicles,high,literature,"EBRD project EBRD-23004 (Egypt EV Charging Infrastructure Deployment Strategy): around 500,000 EVs expected by 2030",policy-target scenario
+pi,Scenario probability - low,0.3,-,low,scenario,Analyst weight,
+pi,Scenario probability - medium,0.5,-,medium,scenario,Analyst weight,
+pi,Scenario probability - high,0.2,-,high,scenario,Analyst weight,
+alex_share,Alexandria share of Egypt's EV stock,0.052,-,all,assumed_population_share,About 5.5 M of 106 M inhabitants,replace with a registration-based share if one is found
+ev_per_point,EVs per public charge point at peak,10.0,EVs/point,all,assumed_planning_value,Order of magnitude used in international charging-need studies,
+R,Coverage radius,2000.0,m,all,assumed_planning_value,A2 report; config/settings.py R_M,
+n_I,Number of demand zones,200.0,-,all,derived,urban POIs -> 1 km zones,
+n_J,Number of candidate sites,307.0,-,all,derived,"L5, urban box",
+n_E,Number of existing sites,15.0,-,all,derived,"L5, urban box",
+n_S,Number of source stations feeding urban sites,14.0,-,all,derived,L4 + L5,
+n_pairs,Zone-site pairs within R,3283.0,-,all,derived,"straight line, UTM",

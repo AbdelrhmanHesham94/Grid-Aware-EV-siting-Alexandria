@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use these data or code, please cite them as below."
+title: "Grid-aware siting and sizing of public EV charging stations - Alexandria, Egypt (data and code)"
+authors:
+  - family-names: Ahmed
+    given-names: Abdelrahman
+    affiliation: "King Fahd University of Petroleum and Minerals"
+  - family-names: Atta
+    given-names: Ahmed
+    affiliation: "King Fahd University of Petroleum and Minerals"
+version: "1.1.0"
+date-released: 2026-12-15
+license: MIT
+repository-code: "https://github.com/AbdelrhmanHesham94/Grid-Aware-EV-siting-Alexandria"
+keywords:
+  - electric vehicles
+  - charging infrastructure
+  - stochastic programming
+  - metaheuristics
+  - distribution grid

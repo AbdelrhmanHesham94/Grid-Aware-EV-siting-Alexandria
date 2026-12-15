@@ -1,0 +1,14 @@
+﻿,sep2026,dec2026
+data date,2026-09-20,2026-12-06
+zones I,200,200
+candidates J,307,307
+  of which DC,71,71
+existing sites E,15,19
+existing points,46,51
+existing kW,1681,2321
+zones within R of an existing site,56,70
+zone-site pairs,3283,3318
+stations S,14,14
+  low confidence,5,5
+sum H_s medium headroom (MW),125.4,125.4
+N low / medium / high,203 / 507 / 2536,203 / 507 / 2536

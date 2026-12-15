@@ -1,0 +1,4 @@
+﻿scenario,probability,probability_source,planning_year,ev_stock_egypt,ev_stock_source,alex_share,alex_share_source,urban_share,urban_share_source,ev_per_point,ev_per_point_source,N_points,N_source,snapshot,date_built
+low,0.3,scenario,2030.0,40000.0,scenario,0.052,assumed_population_share,0.9754,derived_urban_dwell_share,10.0,assumed_planning_value,203,derived,sep2026,2026-12-06
+medium,0.5,scenario,2030.0,100000.0,scenario,0.052,assumed_population_share,0.9754,derived_urban_dwell_share,10.0,assumed_planning_value,507,derived,sep2026,2026-12-06
+high,0.2,scenario,2030.0,500000.0,literature,0.052,assumed_population_share,0.9754,derived_urban_dwell_share,10.0,assumed_planning_value,2536,derived,sep2026,2026-12-06

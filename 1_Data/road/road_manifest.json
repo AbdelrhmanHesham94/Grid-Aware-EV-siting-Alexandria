@@ -1,0 +1,16 @@
+{
+  "source": "OSMnx cache file 5557539750418ca0f8e2bb2a899fdb35dc1adaa8.json (Overpass drive-network response, OSM data of 2026-12-06T17:32:20Z)",
+  "osmnx_version": "2.2.0",
+  "bbox_wsen": [
+    29.669999999999998,
+    31.0,
+    30.130000000000003,
+    31.39
+  ],
+  "crs": "EPSG:32635",
+  "nodes": 53209,
+  "edges": 142720,
+  "zone_site_cutoff_m": 3500.0,
+  "site_substation_cutoff_m": 12000.0,
+  "date_retrieved": "2026-12-10"
+}

@@ -1,0 +1,109 @@
+{
+  "package": "Alexandria grid-aware EV siting - model inputs (sep2026)",
+  "snapshot": "sep2026",
+  "data_date": "2026-09-20",
+  "baseline": true,
+  "date_built": "2026-12-06",
+  "urban_box": {
+    "lon_min": 29.7,
+    "lon_max": 30.1,
+    "lat_min": 31.03,
+    "lat_max": 31.36
+  },
+  "crs_storage": "EPSG:4326",
+  "crs_metric": "EPSG:32635",
+  "R_m": 2000,
+  "inputs": {
+    "layer1_poi": {
+      "file": "layer1_poi_alexandria_2026-09-20.csv",
+      "sha256_16": "3713347ab25152ec"
+    },
+    "layer2_stations": {
+      "file": "layer2_charging_stations_alexandria_2026-09-20.csv",
+      "sha256_16": "b6a5b30ad0e79d41"
+    },
+    "layer4_stations": {
+      "file": "layer4_substations_alexandria_2026-12-06.csv",
+      "sha256_16": "ab0d7934b9cd0f10"
+    },
+    "layer4_headroom": {
+      "file": "layer4_headroom_scenarios_alexandria_2026-12-06.csv",
+      "sha256_16": "c8d264c32a5a20c3"
+    },
+    "layer5_sites": {
+      "file": "layer5_sites_alexandria_2026-09-20.csv",
+      "sha256_16": "9e0917953ed44847"
+    },
+    "layer6_scenarios": {
+      "file": "layer6_ev_scenarios_alexandria_2026-09-20.csv",
+      "sha256_16": "5d26f3293040d24e"
+    },
+    "parameters": {
+      "file": "parameters.csv",
+      "sha256_16": "54f04c32bed6ed05"
+    }
+  },
+  "tables": {
+    "zones": {
+      "file": "model_zones_alexandria_2026-09-20.csv",
+      "rows": 200,
+      "sha256_16": "667d36ae30af521f"
+    },
+    "sites": {
+      "file": "model_sites_alexandria_2026-09-20.csv",
+      "rows": 322,
+      "sha256_16": "d7385835e57023ff"
+    },
+    "pairs": {
+      "file": "model_pairs_alexandria_2026-09-20.csv",
+      "rows": 3283,
+      "sha256_16": "26c95cf3a9d88c18"
+    },
+    "substations": {
+      "file": "model_substations_alexandria_2026-09-20.csv",
+      "rows": 14,
+      "sha256_16": "ef5635e79ad2b93d"
+    },
+    "headroom": {
+      "file": "model_headroom_alexandria_2026-09-20.csv",
+      "rows": 70,
+      "sha256_16": "192639b2b5da0c29"
+    },
+    "scenarios": {
+      "file": "model_scenarios_alexandria_2026-09-20.csv",
+      "rows": 3,
+      "sha256_16": "5d26f3293040d24e"
+    },
+    "demand": {
+      "file": "model_demand_alexandria_2026-09-20.csv",
+      "rows": 600,
+      "sha256_16": "14955b4676fba5e7"
+    },
+    "parameters": {
+      "file": "model_parameters_alexandria_2026-09-20.csv",
+      "rows": 40,
+      "sha256_16": "4610eee81e343856"
+    }
+  },
+  "counts": {
+    "I": 200,
+    "J": 307,
+    "J_DC": 71,
+    "E": 15,
+    "E_points": 46,
+    "S": 14,
+    "pairs": 3283,
+    "S_low_confidence": 5,
+    "zones_without_site_in_R": 31
+  },
+  "checks": {
+    "counts_match_WP0": true,
+    "every_site_has_station": true,
+    "demand_sums_to_N": true,
+    "provenance_columns_valid": true
+  },
+  "warnings": [
+    "max capacity p*n_max + existing = 146.0 points < N in every scenario (min N = 203): sizes will tend to n_max until p, n_max or the EV scenarios are calibrated",
+    "31 zones have no site within R; their demand is always unmet"
+  ]
+}
