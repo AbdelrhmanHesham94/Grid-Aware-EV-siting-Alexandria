@@ -51,4 +51,4 @@ Points of interest, candidate hosts, substations, the road network and the bound
 
 ## Authors
 
-Abdelrahman Ahmed and Ahmed Atta, King Fahd University of Petroleum and Minerals. To cite the data and code, see [CITATION.cff](CITATION.cff).
+Abdelrahman Ahmed, King Fahd University of Petroleum and Minerals. To cite the data and code, see [CITATION.cff](CITATION.cff).
